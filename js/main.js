@@ -165,9 +165,9 @@
         {
           heading: 'Technical Implementation & Decisions',
           items: [
-            'Trained a Random Forest Classifier on historical inventory logs and transit metrics (stock levels, days to sell, daily demand, lead times, sensitivity scores) to identify batch spoilage risk.',
+            'Trained a Random Forest Classifier on a 12,500+ record 2-year historical inventory dataset and transit metrics (stock levels, days to sell, daily demand, lead times, sensitivity scores) to predict batch spoilage risk.',
             'Engineered dynamic inference comparing current inventory lots against remaining shelf-life days to segment stock into four action tiers (Final Markdown <24h, Priority Sell 1–2d, Early Markdown 3–5d, Watch 5+d).',
-            'Programmed automated rescue pricing rules (5% to 50% discount tiers) and upcycle flags for perishable produce and dairy categories.',
+            'Programmed automated rescue pricing rules (10% to 40% discount tiers) and upcycle flags for perishable produce and dairy categories.',
             'Integrated predictive model outputs with Streamlit interactive KPI metric cards and downloadable CSV risk reports.'
           ]
         },
@@ -302,7 +302,7 @@
         },
         {
           heading: 'Verified Outcome & Impact',
-          content: 'Maintained an unbroken 100% on-time submission rate across 15–20 concurrent regulatory filings across the SEC, DOJ, BI, and DOLE, protecting client organizations from statutory fines.'
+          content: 'Maintained timely, audit-ready submissions across 15–20 concurrent regulatory filings across the SEC, DOJ, BI, and DOLE with structured stakeholder tracking.'
         }
       ]
     },

@@ -257,6 +257,8 @@
             <a href="https://github.com/jgmchavez-22" target="_blank" rel="noopener noreferrer">github.com/jgmchavez-22</a>
             <span>•</span>
             <a href="https://www.linkedin.com/in/jgmchavez/" target="_blank" rel="noopener noreferrer">linkedin.com/in/jgmchavez</a>
+            <span>•</span>
+            <a href="https://jgmchavez-22.github.io/portfolio/" target="_blank" rel="noopener noreferrer">jgmchavez-22.github.io/portfolio</a>
           </div>
         </div>
         <img src="assets/jan-chavez.jpg" alt="Jan Gabriel Chavez" class="resume-avatar" width="90" height="90">
@@ -273,23 +275,12 @@
 
     <!-- Core Competencies & Skills -->
     <section class="resume-section" aria-labelledby="skills-title">
-      <h2 id="skills-title" class="resume-section-title">Core Competencies & Technical Skills</h2>
-      <table class="skills-table">
-        <tbody>
-          <tr>
-            <td class="skills-category">Software & Automation:</td>
-            <td class="skills-list">Python, HTML5, CSS3, JavaScript, Web Scraping (<code>BeautifulSoup</code>, <code>requests</code>), AI/LLM Workflow Integration, Custom HTTP/CORS Proxies</td>
-          </tr>
-          <tr>
-            <td class="skills-category">Data & Analytics:</td>
-            <td class="skills-list">SQL, Power BI, Power Query, Looker Studio, CRM Management & Validation, SheetJS, ExcelJS, Data Modeling</td>
-          </tr>
-          <tr>
-            <td class="skills-category">IT Support & Systems:</td>
-            <td class="skills-list">Software Testing & QA, Technical Troubleshooting, Windows & macOS Administration, Office Wi-Fi & Structured Cabling, Information Security Principles (ISC2 CC)</td>
-          </tr>
-        </tbody>
-      </table>
+      <h2 id="skills-title" class="resume-section-title">Core Competencies &amp; Technical Skills</h2>
+      <ul class="resume-bullets">
+        <li><strong>Languages &amp; Development:</strong> Python (3.10+), SQL, HTML5, CSS3, JavaScript (ES6+), FastAPI, Flask, Streamlit, Web Scraping (<code>BeautifulSoup</code>, <code>requests</code>)</li>
+        <li><strong>Data Analytics &amp; BI:</strong> Power BI, Power Query, Looker Studio, Pandas, NumPy, OpenPyXL, SheetJS, ExcelJS, CRM Data Validation, Data Modeling</li>
+        <li><strong>Engineering, IT &amp; Security:</strong> Git, GitHub Actions CI/CD, Docker, Pytest, Ruff, Mypy, Software QA Testing, Windows &amp; macOS Administration, Office Wi-Fi &amp; Structured Cabling, Information Security Principles (ISC2 CC)</li>
+      </ul>
     </section>
 
     <!-- Professional Experience -->
@@ -358,6 +349,59 @@
       </article>
     </section>
 
+    <!-- Selected Technical Projects -->
+    <section class="resume-section" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="resume-section-title">Selected Technical Projects</h2>
+
+      <article class="resume-item">
+        <div class="resume-item-header">
+          <div>
+            <h3 class="resume-item-title"><a href="https://github.com/jgmchavez-22/normcorp" target="_blank" rel="noopener noreferrer">normcorp — Deterministic Legal Entity Normalizer &amp; Blocking Engine</a></h3>
+            <span class="resume-item-company">Python, OpenPyXL, Pytest, GitHub Actions</span>
+          </div>
+        </div>
+        <ul class="resume-bullets">
+          <li>Engineered a zero-dependency streaming Python library and CLI normalizing corporate suffixes across 8 global jurisdictions with 4-character Soundex blocking keys and dynamic Excel lookup formulas; benchmarked at 100,000 corporate records in 1.28 seconds under 15 MB O(1) memory, backed by 32 tests (94% coverage).</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <div class="resume-item-header">
+          <div>
+            <h3 class="resume-item-title"><a href="https://github.com/jgmchavez-22/tabula-guard" target="_blank" rel="noopener noreferrer">tabula-guard — Tabular Schema Drift &amp; PII Pre-Commit Auditor</a></h3>
+            <span class="resume-item-company">Python, Pre-Commit, Pytest, GitHub Actions</span>
+          </div>
+        </div>
+        <ul class="resume-bullets">
+          <li>Built a zero-dependency Git pre-commit hook and CLI detecting unmasked PII (emails, phones, SSN/TIN, Luhn-validated credit cards), JSON schema drift, and configurable null-rate breaches before commits, verified with 15 automated tests (90% coverage).</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <div class="resume-item-header">
+          <div>
+            <h3 class="resume-item-title"><a href="https://github.com/jgmchavez-22/Match-Link" target="_blank" rel="noopener noreferrer">Match Link — Company Name Templater</a></h3>
+            <span class="resume-item-company">FastAPI, Pandas, OpenPyXL, Docker, Pytest</span>
+          </div>
+        </div>
+        <ul class="resume-bullets">
+          <li>Developed a containerized FastAPI web application standardizing corporate legal suffixes and generating multi-tiered Excel prefix lookup formulas (<code>=LEFT(ColRow, 25/15/10)</code>), hardened with a bounded LRU/TTL cache and 30 automated Pytest cases (94% coverage).</li>
+        </ul>
+      </article>
+
+      <article class="resume-item">
+        <div class="resume-item-header">
+          <div>
+            <h3 class="resume-item-title"><a href="https://github.com/jgmchavez-22/contact-consolidator" target="_blank" rel="noopener noreferrer">Contact Consolidator — Multi-Vector CRM Deduplication Engine</a></h3>
+            <span class="resume-item-company">Python, Pandas, OpenPyXL, Disjoint Set Union (DSU)</span>
+          </div>
+        </div>
+        <ul class="resume-bullets">
+          <li>Built a graph-based deduplication pipeline clustering contacts across 6 matching vectors with near-constant O(&alpha;(N)) Disjoint Set Union (DSU) path compression and a 136-tier Result Code priority matrix, validated by 32 automated unit tests.</li>
+        </ul>
+      </article>
+    </section>
+
     <!-- Education -->
     <section class="resume-section" aria-labelledby="edu-title">
       <h2 id="edu-title" class="resume-section-title">Education</h2>
@@ -367,18 +411,18 @@
             <h3 class="resume-item-title">Bachelor of Science in Business Administration (BSBA)</h3>
             <span class="resume-item-company">Major in Marketing Management — University of Santo Tomas, Manila</span>
           </div>
-          <span class="resume-item-date">2020 – 2024</span>
+          <span class="resume-item-date">Aug 2020 – Jun 2024</span>
         </div>
       </div>
     </section>
 
     <!-- Certifications -->
     <section class="resume-section" aria-labelledby="cert-title">
-      <h2 id="cert-title" class="resume-section-title">Certifications & Credentials</h2>
+      <h2 id="cert-title" class="resume-section-title">Certifications &amp; Credentials</h2>
       <ul class="resume-bullets">
         <li><strong>Python for Data and AI</strong> — Uplift Code Camp (July 2026)</li>
-        <li><strong>Certified in Cybersecurity (CC)</strong> — ISC2 (December 2025)</li>
-        <li><strong>Certified Paralegal (CePL)</strong> — Accredited Legal Education Program (May 2025)</li>
+        <li><strong>Certified in Cybersecurity (CC)</strong> — ISC2 (Dec 2025 – Dec 2028 | Credential ID: 3290432)</li>
+        <li><strong>Certified Paralegal (CePL)</strong> — Certified Paralegals and Legal Researchers Training Center Inc. (CPLR) (May 2025)</li>
       </ul>
     </section>
 
