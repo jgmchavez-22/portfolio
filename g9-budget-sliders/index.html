@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G9 Data Ops — ZoomInfo Alternative Stack &amp; Part B Budget Sliders</title>
+  <style>
+    :root {
+      --bg: #0f1216;
+      --card: #161a20;
+      --card-border: #2b3340;
+      --pill: #232933;
+      --pill-border: #3b4454;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --sub: #cbd5e1;
+      --blue: #93c5fd;
+      --blue-active: #1d3a6d;
+      --blue-ring: #60a5fa;
+      --orange: #f6823f;
+      --red: #f02b30;
+      --bar-slate: #6b829e;
+      --bar-dim: #4b5b70;
+      --track: #334155;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 18px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .g9-badge {
+      background: linear-gradient(135deg, #f02b30, #f6823f);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn {
+      color: #fff;
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .nav-btn:hover { border-color: var(--blue-ring); background: #2b3340; }
+    .nav-btn.primary { background: var(--red); border-color: var(--red); }
+    .nav-btn.primary:hover { background: #d82328; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+    .kpi-value { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--ok); margin-top: 2px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 24px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 17px; font-weight: 600; }
+    .card-hint { font-size: 12px; color: var(--muted); }
+    .chart-area { display: flex; flex-direction: column; gap: 11px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 245px 1fr 245px;
+      align-items: center;
+      gap: 14px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .bar-row:hover, .bar-row.selected { background: rgba(255, 255, 255, 0.05); }
+    .bar-row.over-budget { opacity: 0.45; }
+    .row-label { text-align: right; font-size: 14px; font-weight: 500; color: var(--sub); }
+    .bar-row:first-child .row-label { color: #fff; font-weight: 700; }
+    .track-wrap {
+      position: relative;
+      height: 24px;
+      background: linear-gradient(to right,
+        transparent 0%, transparent calc(25% - 1px), #252c37 25%, transparent calc(25% + 1px),
+        transparent calc(50% - 1px), #252c37 50%, transparent calc(50% + 1px),
+        transparent calc(75% - 1px), #252c37 75%, transparent calc(75% + 1px),
+        transparent calc(100% - 1px), #252c37 100%);
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill { height: 22px; border-radius: 999px; transition: width 0.22s ease, background 0.22s ease; }
+    .row-metrics {
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .score-num { font-weight: 700; color: #fff; min-width: 34px; }
+    .cost-num { color: var(--sub); }
+    .save-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--ok);
+    }
+    .save-pill.base { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
+    .save-pill.over { background: rgba(240, 43, 48, 0.18); color: #fca5a5; }
+    .axis-row { display: grid; grid-template-columns: 245px 1fr 245px; gap: 14px; margin-top: 2px; }
+    .axis-ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .presets { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .preset-btn {
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn.active { background: var(--blue-active); border-color: var(--blue-ring); color: #fff; }
+    .sliders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .slider-label { font-size: 13.5px; font-weight: 500; color: var(--sub); }
+    .val-badge {
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 11px;
+      border-radius: 8px;
+      min-width: 40px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 10px;
+      height: 22px;
+      border-radius: 5px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+    .partb-row {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+    select {
+      width: 100%;
+      background: var(--pill);
+      color: #fff;
+      border: 1px solid var(--pill-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+    .detail-box {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      background: #12151b;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    .detail-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .detail-copy { font-size: 13px; color: var(--sub); line-height: 1.5; }
+    .attr-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+    .attr-pill {
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .tab-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--pill);
+      border: 1px solid var(--pill-border);
+      color: var(--sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #2d3646; border-color: var(--blue-ring); color: #fff; }
+    .ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ref-table th, .ref-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+    .ref-table th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; }
+    .hidden { display: none; }
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .bar-row, .axis-row { grid-template-columns: 1fr; gap: 6px; }
+      .row-label { text-align: left; }
+      .sliders-grid, .detail-box, .partb-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="g9-badge">G9 DATA OPS</div>
+        <div>
+          <h1>ZoomInfo Alternative Stack &amp; Part B Budget Simulator</h1>
+          <div class="subtitle">Standalone Executive Tool (Slide 8) · Author: Jan Gabriel Chavez · Aligned to Part B (Renz &amp; Ced)</div>
+        </div>
+      </div>
+      <div class="links-row">
+        <a class="nav-btn primary" href="https://canva.link/758idq1g205eal2" target="_blank" rel="noopener">Presentation Deck (12 Slides) ↗</a>
+        <a class="nav-btn" href="https://www.canva.com/design/DAHcpoJqaW4/YvQLwY8QOfLSIUJDxg1mhg/edit" target="_blank" rel="noopener">Part B Cloud DB Deck ↗</a>
+        <a class="nav-btn" href="https://docs.google.com/document/d/1HHUek4kpfbIXwEUk3lrKEkNsiTtWmRwLBy_--v8EWME/edit" target="_blank" rel="noopener">Slide Analysis (Doc 06) ↗</a>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Weighted Fit Score &amp; Combined Annual Cost</div>
+        <div class="card-hint">Click any stack row below to inspect its vendor stack and regional trade-offs</div>
+      </div>
+      <div class="chart-area" id="chartArea"></div>
+      <div class="axis-row">
+        <div></div>
+        <div class="axis-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Team Priority Presets, Headcount &amp; Part B Hosting Controls</div>
+        <div class="card-hint" id="budgetSummary"></div>
+      </div>
+      <div class="presets">
+        <button class="preset-btn" data-preset="email">Email-First &amp; Lean</button>
+        <button class="preset-btn active" data-preset="balanced">All-Region Balanced</button>
+        <button class="preset-btn" data-preset="emea">EMEA Heavy Cold-Calling</button>
+      </div>
+      <div class="sliders-grid">
+        <div class="slider-item">
+          <div class="slider-head"><span class="slider-label">Cost Efficiency Weight</span><span class="val-badge" id="valCost">3</span></div>
+          <input id="slCost" type="range" min="0" max="5" step="1" value="3" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span class="slider-label">Multi-Region Coverage Weight</span><span class="val-badge" id="valRegion">3</span></div>
+          <input id="slRegion" type="range" min="0" max="5" step="1" value="3" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span class="slider-label">Mobile &amp; DNC Compliance Weight</span><span class="val-badge" id="valDnc">2</span></div>
+          <input id="slDnc" type="range" min="0" max="5" step="1" value="2" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span class="slider-label">Low Maintenance Weight</span><span class="val-badge" id="valMaint">2</span></div>
+          <input id="slMaint" type="range" min="0" max="5" step="1" value="2" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span class="slider-label">Annual Budget Cap Filter</span><span class="val-badge" id="valBudget">$40,000/yr</span></div>
+          <input id="slBudget" type="range" min="2000" max="45000" step="500" value="40000" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span class="slider-label">Outbound Team Size (Reps)</span><span class="val-badge" id="valReps">3 Reps</span></div>
+          <input id="slReps" type="range" min="1" max="10" step="1" value="3" />
+        </div>
+      </div>
+
+      <div class="partb-row">
+        <div>
+          <label class="slider-label" for="selPlatform" style="display:block;margin-bottom:6px;">Part B Storage &amp; DB Platform (Renz &amp; Ced)</label>
+          <select id="selPlatform">
+            <option value="none">Part A/C Only ($0 Part B added)</option>
+            <option value="gcp" selected>Google Cloud (Cloud SQL + Storage)</option>
+            <option value="aws">AWS (RDS PostgreSQL + S3)</option>
+            <option value="oci">Oracle OCI (OCI DB + Object Storage)</option>
+            <option value="nocodb">NocoDB Cloud (SQL UI &lt;1M rows)</option>
+          </select>
+        </div>
+        <div>
+          <label class="slider-label" for="selTier" style="display:block;margin-bottom:6px;">Part B Team / Row Tier</label>
+          <select id="selTier">
+            <option value="0">Free / Starter (up to 1k NocoDB rows)</option>
+            <option value="1" selected>Small Team (50k NocoDB rows)</option>
+            <option value="2">Medium Team (300k NocoDB rows)</option>
+            <option value="3">Large Team (up to 1M NocoDB rows)</option>
+          </select>
+        </div>
+        <div class="kpi-card" style="padding:10px 14px;background:#12151b;">
+          <div class="kpi-label">Part B Annual Hosting Add-On</div>
+          <div class="kpi-value" id="partBCostVal" style="font-size:18px;margin-top:2px;">$312/yr</div>
+          <div class="kpi-sub" id="partBSubVal" style="color:var(--muted);">Est. ~$26/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-box" id="detailBox"></div>
+
+    <div class="card">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="regional">Regional Stack Matrix</button>
+        <button class="tab-btn" data-tab="rollout">Rollout Decision Rule</button>
+      </div>
+      <div id="tabRegional">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Lean Modular Stack</th>
+              <th>Cold-Call / Enterprise Option</th>
+              <th>Compliance &amp; Coverage Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>North America</strong></td>
+              <td>Sales Nav + FullEnrich / Prospeo + MillionVerifier</td>
+              <td>ZoomInfo or Lead411 (`$490/yr` solo Spark)</td>
+              <td>CAN-SPAM, CASL, CCPA; avoids `$15k–$33.5k/yr` ZoomInfo seat locks</td>
+            </tr>
+            <tr>
+              <td><strong>EMEA (UK/EU/DACH)</strong></td>
+              <td>Sales Nav + Kaspr (`$49–$79/mo` annual) + MillionVerifier</td>
+              <td>Cognism (Diamond Data + 16-country DNC)</td>
+              <td>ZoomInfo screens only 8 DNC countries; GDPR Art. 14 + TPS/CTPS critical</td>
+            </tr>
+            <tr>
+              <td><strong>APAC (ANZ/SEA/India)</strong></td>
+              <td>Sales Nav + Waterfall (FullEnrich / Clay) + MillionVerifier</td>
+              <td>Cognism (ANZ reach; test SEA/India first)</td>
+              <td>Single-vendor drop-off (Apollo APAC ~8% phones); PDPA &amp; Spam Act</td>
+            </tr>
+            <tr>
+              <td><strong>LATAM</strong></td>
+              <td>Sales Nav + Waterfall (FullEnrich / Findymail) + Scrap.io</td>
+              <td>Clay waterfall + local directories</td>
+              <td>US-centric DBs thin out fast; Findymail 86% email coverage; LGPD</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="tabRollout" class="hidden">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Recommended Step</th>
+              <th>Target Option</th>
+              <th>Annual Spend</th>
+              <th>When to Choose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Start Here (Default)</strong></td>
+              <td><strong>Option B (Regional Hybrid)</strong></td>
+              <td><strong>$3,665 / yr</strong> (`90%` off)</td>
+              <td>Targets NA, EMEA, APAC &amp; LATAM with 1–3 reps under `$4k/yr` while funding Part B 6× over</td>
+            </tr>
+            <tr>
+              <td><strong>Leanest Trial</strong></td>
+              <td><strong>Option A (Single Waterfall)</strong></td>
+              <td><strong>$2,297 / yr</strong> (`93%` off)</td>
+              <td>80%+ cold email outreach; 12-mo rollover &amp; zero charge on unverified misses</td>
+            </tr>
+            <tr>
+              <td><strong>Automated Scaling</strong></td>
+              <td><strong>Full Modular Engine (3 Reps)</strong></td>
+              <td><strong>$15,520 / yr</strong> (`56%` off)</td>
+              <td>Ready for Clay webhooks, hiring/funding triggers &amp; CRM automation across 3 reps</td>
+            </tr>
+            <tr>
+              <td><strong>EU Phone-First Only</strong></td>
+              <td><strong>Option C (Cognism Stack)</strong></td>
+              <td><strong>~$20,673 / yr</strong> (`45%` off)</td>
+              <td>UK/EU mobile cold-calling is primary channel requiring automated 16-country DNC</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PART_B_MONTHLY = {
+      none: [0, 0, 0, 0],
+      gcp: [8, 26, 49, 99],
+      aws: [12, 23, 47, 130],
+      oci: [0, 95, 195, 350],
+      nocodb: [0, 108, 216, 405]
+    };
+    const PART_B_LABELS = {
+      none: "None",
+      gcp: "Google Cloud SQL",
+      aws: "AWS RDS PostgreSQL",
+      oci: "Oracle OCI PostgreSQL",
+      nocodb: "NocoDB Cloud"
+    };
+
+    const STACKS = [
+      {
+        id: "full",
+        name: "Full Modular Engine (Multi-Rep)",
+        baseCostAt3Reps: 15520,
+        perExtraRep: 2028,
+        scores: { cost: 65, region: 92, dnc: 80, maint: 63.5 },
+        stack: "Sales Nav Core ($1,080/rep) + FullEnrich 5k ($2,784 unlimited seats) + Kaspr Business ($948/rep) + Clay Growth ($5,352) + MillionVerifier & Warmup (~$1,300)",
+        notes: "Highest weighted score in 3-rep balanced outbound. Automates Clay triggers, hiring/funding signals, and multi-region enrichment while saving ~$22k/yr vs. ZoomInfo Global."
+      },
+      {
+        id: "optB",
+        name: "Option B (Regional Hybrid) ★",
+        baseCostAt3Reps: 3665,
+        perExtraRep: 1080,
+        minRepsCostBase: 1,
+        scores: { cost: 90, region: 85, dnc: 47.5, maint: 65 },
+        stack: "Sales Nav Core ($1,080 base + $1,080/extra seat) + FullEnrich + Kaspr (EMEA mobiles) + Scrap.io (LATAM/APAC SMBs) + MillionVerifier",
+        notes: "Recommended 1–3 rep starting stack: covers NA, EMEA, APAC & LATAM well under $5k/yr and funds Part B's entire database server 6×+ over."
+      },
+      {
+        id: "optA",
+        name: "Option A (Single Waterfall)",
+        baseCostAt3Reps: 2297,
+        perExtraRep: 1080,
+        minRepsCostBase: 1,
+        scores: { cost: 95, region: 72, dnc: 33.5, maint: 87 },
+        stack: "Sales Nav Core ($1,080/seat) + FullEnrich 2k ($1,128 unlimited seats, 20+ vendor waterfall) + MillionVerifier 50k ($89)",
+        notes: "Leanest & lowest-maintenance option when 80%+ of outreach is cold email. Zero charge on misses and 12-month credit rollover."
+      },
+      {
+        id: "optC",
+        name: "Option C (Enterprise Cold-Call)",
+        baseCostAt3Reps: 20673,
+        perExtraRep: 3500,
+        scores: { cost: 45, region: 88, dnc: 98, maint: 65 },
+        stack: "Cognism (Diamond Data + 16-country DNC) + Clay Launch ($2,004) + Sales Nav + MillionVerifier ($89)",
+        notes: "Only needed if cold-calling EU/UK mobile numbers is primary and automated 16-country DNC screening is mandatory."
+      },
+      {
+        id: "zi",
+        name: "ZoomInfo Global Baseline",
+        baseCostAt3Reps: 37500,
+        perExtraRep: 4500,
+        scores: { cost: 20, region: 65, dnc: 85, maint: 75 },
+        stack: "ZoomInfo Copilot Advanced (3+ seats) + Global Data Passport (~$10k/yr international add-on); no built-in bounce firewall or sequencer",
+        notes: "Annual lock-in baseline (~$35k–$40k/yr at 3 seats), screens 8 DNC lists, charges $0.20–$1.50/top-up credit, and drops outside North America."
+      }
+    ];
+
+    const PRESETS = {
+      email: { cost: 5, region: 2, dnc: 1, maint: 4, budget: 6000 },
+      balanced: { cost: 3, region: 3, dnc: 2, maint: 2, budget: 40000 },
+      emea: { cost: 1, region: 4, dnc: 5, maint: 1, budget: 25000 }
+    };
+
+    let selectedId = "optB";
+    const els = {
+      cost: document.getElementById("slCost"),
+      region: document.getElementById("slRegion"),
+      dnc: document.getElementById("slDnc"),
+      maint: document.getElementById("slMaint"),
+      budget: document.getElementById("slBudget"),
+      reps: document.getElementById("slReps"),
+      platform: document.getElementById("selPlatform"),
+      tier: document.getElementById("selTier"),
+      valCost: document.getElementById("valCost"),
+      valRegion: document.getElementById("valRegion"),
+      valDnc: document.getElementById("valDnc"),
+      valMaint: document.getElementById("valMaint"),
+      valBudget: document.getElementById("valBudget"),
+      valReps: document.getElementById("valReps"),
+      partBCostVal: document.getElementById("partBCostVal"),
+      partBSubVal: document.getElementById("partBSubVal"),
+      kpiGrid: document.getElementById("kpiGrid"),
+      chart: document.getElementById("chartArea"),
+      detail: document.getElementById("detailBox"),
+      budgetSummary: document.getElementById("budgetSummary")
+    };
+
+    function updateRangeTrack(input) {
+      const pct = ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100;
+      input.style.background = `linear-gradient(to right, #f8fafc ${pct}%, #334155 ${pct}%)`;
+    }
+
+    function stackAnnualCost(s, reps) {
+      if (s.minRepsCostBase === 1) {
+        return Math.max(s.baseCostAt3Reps, s.baseCostAt3Reps + (reps - 1) * s.perExtraRep);
+      }
+      if (reps >= 3) return s.baseCostAt3Reps + (reps - 3) * s.perExtraRep;
+      return Math.max(Math.round(s.baseCostAt3Reps * 0.65), s.baseCostAt3Reps - (3 - reps) * s.perExtraRep);
+    }
+
+    function computeFit(s, w) {
+      const totalW = w.cost + w.region + w.dnc + w.maint;
+      if (totalW === 0) return 0;
+      return (s.scores.cost * w.cost + s.scores.region * w.region + s.scores.dnc * w.dnc + s.scores.maint * w.maint) / totalW;
+    }
+
+    function render() {
+      const w = {
+        cost: Number(els.cost.value),
+        region: Number(els.region.value),
+        dnc: Number(els.dnc.value),
+        maint: Number(els.maint.value)
+      };
+      const cap = Number(els.budget.value);
+      const reps = Number(els.reps.value);
+      const plat = els.platform.value;
+      const tier = Number(els.tier.value);
+      const partBMonthly = PART_B_MONTHLY[plat][tier];
+      const partBAnnual = partBMonthly * 12;
+
+      els.valCost.textContent = w.cost;
+      els.valRegion.textContent = w.region;
+      els.valDnc.textContent = w.dnc;
+      els.valMaint.textContent = w.maint;
+      els.valBudget.textContent = `$${cap.toLocaleString()}/yr`;
+      els.valReps.textContent = `${reps} Rep${reps > 1 ? "s" : ""}`;
+      els.partBCostVal.textContent = `$${partBAnnual.toLocaleString()}/yr`;
+      els.partBSubVal.textContent = `${PART_B_LABELS[plat]} (~$${partBMonthly}/mo)`;
+      [els.cost, els.region, els.dnc, els.maint, els.budget, els.reps].forEach(updateRangeTrack);
+
+      const ziObj = STACKS.find(s => s.id === "zi");
+      const ziAnnual = stackAnnualCost(ziObj, reps);
+
+      const ranked = STACKS.map(s => {
+        const partAC = stackAnnualCost(s, reps);
+        const combined = partAC + partBAnnual;
+        const pctSaved = s.id === "zi" ? 0 : Math.round(((ziAnnual - partAC) / ziAnnual) * 100);
+        return {
+          ...s,
+          partACCost: partAC,
+          combinedCost: combined,
+          fit: computeFit(s, w),
+          pctSaved,
+          overBudget: combined > cap
+        };
+      }).sort((a, b) => b.fit - a.fit);
+
+      const active = ranked.find(r => r.id === selectedId) || ranked[0];
+      const savedAnnual = Math.max(0, ziAnnual - active.partACCost);
+      const netSavedAfterPartB = ziAnnual - active.combinedCost;
+      const fundingMultiple = partBAnnual > 0 ? (savedAnnual / partBAnnual).toFixed(1) + "×" : "N/A";
+
+      els.kpiGrid.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Selected Stack (Part A/C)</div>
+          <div class="kpi-value">$${active.partACCost.toLocaleString()}/yr</div>
+          <div class="kpi-sub">${active.name}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Combined w/ Part B Infra</div>
+          <div class="kpi-value">$${active.combinedCost.toLocaleString()}/yr</div>
+          <div class="kpi-sub" style="color:var(--sub);">+$${partBAnnual.toLocaleString()}/yr (${PART_B_LABELS[plat]})</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Net Savings vs. ZoomInfo</div>
+          <div class="kpi-value" style="color:${netSavedAfterPartB >= 0 ? 'var(--ok)' : 'var(--red)'};">${netSavedAfterPartB >= 0 ? "$" + netSavedAfterPartB.toLocaleString() : "-$" + Math.abs(netSavedAfterPartB).toLocaleString()}/yr</div>
+          <div class="kpi-sub">ZoomInfo (${reps} reps): $${ziAnnual.toLocaleString()}/yr</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Part B Self-Funding Ratio</div>
+          <div class="kpi-value">${fundingMultiple}</div>
+          <div class="kpi-sub" style="color:var(--sub);">ZoomInfo savings ÷ Part B cost</div>
+        </div>
+      `;
+
+      const affordable = ranked.filter(r => !r.overBudget);
+      els.budgetSummary.textContent = `${affordable.length} of ${ranked.length} stacks fit within $${cap.toLocaleString()}/yr (incl. ${PART_B_LABELS[plat]})`;
+
+      els.chart.innerHTML = "";
+      ranked.forEach((s, idx) => {
+        const row = document.createElement("div");
+        row.className = `bar-row${s.id === selectedId ? " selected" : ""}${s.overBudget ? " over-budget" : ""}`;
+        row.onclick = () => { selectedId = s.id; render(); };
+
+        let barColor = "var(--bar-slate)";
+        if (s.id === "optB") barColor = "var(--orange)";
+        else if (idx === 0) barColor = "var(--blue)";
+        else if (s.id === "zi") barColor = "var(--bar-dim)";
+
+        const pillClass = s.overBudget ? "save-pill over" : (s.id === "zi" ? "save-pill base" : "save-pill");
+        const pillText = s.overBudget ? "Over cap" : (s.id === "zi" ? "Baseline" : `${s.pctSaved}% off`);
+
+        row.innerHTML = `
+          <div class="row-label">${s.name}</div>
+          <div class="track-wrap">
+            <div class="bar-fill" style="width:${s.fit.toFixed(1)}%; background:${barColor};"></div>
+          </div>
+          <div class="row-metrics">
+            <span class="score-num">${s.fit.toFixed(1)}</span>
+            <span style="color:var(--muted)">·</span>
+            <span class="cost-num">$${s.combinedCost.toLocaleString()}/yr</span>
+            <span class="${pillClass}">${pillText}</span>
+          </div>
+        `;
+        els.chart.appendChild(row);
+      });
+
+      els.detail.innerHTML = `
+        <div>
+          <div class="detail-title">${active.name} — Part A/C $${active.partACCost.toLocaleString()}/yr + Part B $${partBAnnual.toLocaleString()}/yr</div>
+          <div class="detail-copy"><strong>Stack:</strong> ${active.stack}<br/><br/>${active.notes}</div>
+        </div>
+        <div class="attr-pills">
+          <div class="attr-pill"><span>Cost Efficiency</span><strong>${active.scores.cost}/100</strong></div>
+          <div class="attr-pill"><span>Multi-Region</span><strong>${active.scores.region}/100</strong></div>
+          <div class="attr-pill"><span>Mobile &amp; DNC</span><strong>${active.scores.dnc}/100</strong></div>
+          <div class="attr-pill"><span>Low Maintenance</span><strong>${active.scores.maint}/100</strong></div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        els.cost.value = p.cost;
+        els.region.value = p.region;
+        els.dnc.value = p.dnc;
+        els.maint.value = p.maint;
+        els.budget.value = p.budget;
+        render();
+      });
+    });
+
+    [els.cost, els.region, els.dnc, els.maint, els.budget, els.reps].forEach(inp => {
+      inp.addEventListener("input", () => {
+        if (inp !== els.reps) document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+        render();
+      });
+    });
+    [els.platform, els.tier].forEach(sel => sel.addEventListener("change", render));
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isRegional = btn.dataset.tab === "regional";
+        document.getElementById("tabRegional").classList.toggle("hidden", !isRegional);
+        document.getElementById("tabRollout").classList.toggle("hidden", isRegional);
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
