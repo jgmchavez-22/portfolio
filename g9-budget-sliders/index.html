@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G9 Data Ops — ZoomInfo Alternative Stack &amp; Part B Budget Sliders</title>
+  <title>G9 Data Ops — 2,000 Contacts &amp; Google Cloud + Looker Studio Budget Sliders</title>
   <style>
     :root {
       --bg: #0f1216;
@@ -276,8 +276,8 @@
       <div class="brand">
         <div class="g9-badge">G9 DATA OPS</div>
         <div>
-          <h1>Cost to Find 2,000 Contacts &amp; Part B Budget Simulator</h1>
-          <div class="subtitle">Standalone Executive Tool (Slide 8) · Prepared by Jan Gabriel Chavez · Aligned to Part B (Renz &amp; Ced)</div>
+          <h1>Cost to Find 2,000 Contacts &amp; Google Cloud Budget Simulator</h1>
+          <div class="subtitle">Standalone Executive Tool (Slide 8) · Prepared by Jan Gabriel Chavez · Google Cloud + Looker Studio (Part B)</div>
         </div>
       </div>
       <div class="links-row">
@@ -304,7 +304,7 @@
 
     <div class="card">
       <div class="card-header">
-        <div class="card-title">Team Priority Presets, Headcount &amp; Part B Hosting Controls</div>
+        <div class="card-title">Team Priority Presets, Contacts Target &amp; Google Cloud Controls</div>
         <div class="card-hint" id="budgetSummary"></div>
       </div>
       <div class="presets">
@@ -341,28 +341,25 @@
 
       <div class="partb-row">
         <div>
-          <label class="slider-label" for="selPlatform" style="display:block;margin-bottom:6px;">Part B Storage &amp; DB Platform (Renz &amp; Ced)</label>
+          <label class="slider-label" for="selPlatform" style="display:block;margin-bottom:6px;">Part B Cloud &amp; BI Stack (Renz &amp; Ced)</label>
           <select id="selPlatform">
+            <option value="gcp" selected>Google Cloud + Looker Studio (Chosen Stack ★)</option>
             <option value="none">Part A/C Only ($0 Part B added)</option>
-            <option value="gcp" selected>Google Cloud (Cloud SQL + Storage)</option>
-            <option value="aws">AWS (RDS PostgreSQL + S3)</option>
-            <option value="oci">Oracle OCI (OCI DB + Object Storage)</option>
-            <option value="nocodb">NocoDB Cloud (SQL UI &lt;1M rows)</option>
           </select>
         </div>
         <div>
-          <label class="slider-label" for="selTier" style="display:block;margin-bottom:6px;">Part B Team / Row Tier</label>
+          <label class="slider-label" for="selTier" style="display:block;margin-bottom:6px;">Google Cloud SQL + Looker Studio Tier</label>
           <select id="selTier">
-            <option value="0">Free / Starter (1k NocoDB cap — too small for 500k+ DB)</option>
-            <option value="1">Small Team (50k NocoDB cap — too small for 500k+ DB)</option>
-            <option value="2">Medium Team (300k NocoDB cap — too small for 500k+ DB)</option>
-            <option value="3" selected>Large / Current Scale (500k+–1M rows — Fits 500k+ DB)</option>
+            <option value="0">Dev / Sandbox (~$8/mo · $96/yr)</option>
+            <option value="1">Small SQL (~$26/mo · $312/yr)</option>
+            <option value="2">Medium SQL (~$49/mo · $588/yr)</option>
+            <option value="3" selected>Production 500k+ Rows (~$99/mo · $1,188/yr + Free Looker Studio)</option>
           </select>
         </div>
         <div class="kpi-card" style="padding:10px 14px;background:#12151b;">
           <div class="kpi-label">Part B Annual Hosting Add-On</div>
           <div class="kpi-value" id="partBCostVal" style="font-size:18px;margin-top:2px;">$1,188/yr</div>
-          <div class="kpi-sub" id="partBSubVal" style="color:var(--muted);">Google Cloud SQL (~$99/mo · fits 500k+ rows)</div>
+          <div class="kpi-sub" id="partBSubVal" style="color:var(--muted);">Google Cloud + Looker Studio (~$99/mo · $0 BI · no row cap)</div>
         </div>
       </div>
     </div>
@@ -427,7 +424,7 @@
               <td><strong>Start Here (Default)</strong></td>
               <td><strong>Option B (Regional Hybrid)</strong></td>
               <td><strong>$305 / 2k</strong> ($0.15/ea · $3,665/yr, 90% off)</td>
-              <td>Targets NA, EMEA, APAC &amp; LATAM for 2,000 contacts/mo under $4k/yr while funding Part B 6× over</td>
+              <td>Targets NA, EMEA, APAC &amp; LATAM for 2,000 contacts/mo under $4k/yr while funding Google Cloud + Looker Studio 28× over</td>
             </tr>
             <tr>
               <td><strong>Leanest Trial</strong></td>
@@ -456,17 +453,11 @@
   <script>
     const PART_B_MONTHLY = {
       none: [0, 0, 0, 0],
-      gcp: [8, 26, 49, 99],
-      aws: [12, 23, 47, 130],
-      oci: [0, 95, 195, 350],
-      nocodb: [0, 108, 216, 405]
+      gcp: [8, 26, 49, 99]
     };
     const PART_B_LABELS = {
       none: "None",
-      gcp: "Google Cloud SQL",
-      aws: "AWS RDS PostgreSQL",
-      oci: "Oracle OCI PostgreSQL",
-      nocodb: "NocoDB Cloud"
+      gcp: "Google Cloud + Looker Studio"
     };
 
     const STACKS = [
@@ -488,7 +479,7 @@
         extraPer1kMoAnnual: 612,
         scores: { cost: 90, region: 85, dnc: 47.5, maint: 65 },
         stack: "Sales Nav Core ($1,080) + FullEnrich 2k ($1,128) + Kaspr (EMEA mobiles) + Scrap.io (LATAM/APAC SMBs) + MillionVerifier ($89)",
-        notes: "Recommended 2,000 contacts/mo starting stack: $305 per 2k contacts ($0.15/contact) across NA, EMEA, APAC & LATAM — saving ~$2,820/mo vs. ZoomInfo and funding Part B 6×+ over."
+        notes: "Recommended 2,000 contacts/mo starting stack: $305 per 2k contacts ($0.15/contact) across NA, EMEA, APAC & LATAM — saving ~$2,820/mo vs. ZoomInfo and funding Google Cloud + Looker Studio 28× over."
       },
       {
         id: "optA",
@@ -594,14 +585,9 @@
       els.valBudget.textContent = `$${cap.toLocaleString()}/yr`;
       els.valContacts.textContent = `${contacts.toLocaleString()} / mo`;
       els.partBCostVal.textContent = `$${partBAnnual.toLocaleString()}/yr`;
-      if (plat === "nocodb" && tier < 3) {
-        els.partBSubVal.textContent = "⚠️ Below 500k+ DB size — needs Large (1M) or Cloud SQL";
-        els.partBSubVal.style.color = "#fbbf24";
-      } else {
-        const capNote = plat === "nocodb" ? "1M row cap" : plat === "none" ? "no hosting added" : "no row cap";
-        els.partBSubVal.textContent = `${PART_B_LABELS[plat]} (~$${partBMonthly}/mo · ${capNote})`;
-        els.partBSubVal.style.color = "var(--muted)";
-      }
+      const capNote = plat === "none" ? "no hosting added" : "$0 BI · no row cap";
+      els.partBSubVal.textContent = `${PART_B_LABELS[plat]} (~$${partBMonthly}/mo · ${capNote})`;
+      els.partBSubVal.style.color = "var(--muted)";
       [els.cost, els.region, els.dnc, els.maint, els.budget, els.contacts].forEach(updateRangeTrack);
 
       const ziObj = STACKS.find(s => s.id === "zi");
