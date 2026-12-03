@@ -71,6 +71,7 @@
   "skillsByCategory": {
     "Software & Application Development": [
       "Python",
+      "Google Apps Script",
       "HTML5",
       "CSS3",
       "JavaScript (ES6+)",
@@ -86,6 +87,7 @@
       "Power BI",
       "Power Query",
       "Looker Studio",
+      "Google Workspace",
       "CRM Management",
       "SheetJS & ExcelJS",
       "Data Modeling"
