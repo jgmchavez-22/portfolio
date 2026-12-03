@@ -276,12 +276,12 @@
       <div class="brand">
         <div class="g9-badge">G9 DATA OPS</div>
         <div>
-          <h1>Cost to Find 2,000 Contacts &amp; Google Cloud Budget Simulator</h1>
-          <div class="subtitle">Standalone Executive Tool (Slide 8) · Prepared by Jan Gabriel Chavez · Google Cloud + Looker Studio (Part B)</div>
+          <h1>Cost to Map &amp; Research 2,000 Contacts &amp; Google Cloud Budget Simulator</h1>
+          <div class="subtitle">Standalone Executive Tool (Slides 8 &amp; 12) · Prepared by Jan Gabriel Chavez · Mapping Net-New Contacts + Researching Existing 500k+ Records · Google Cloud + Looker Studio</div>
         </div>
       </div>
       <div class="links-row">
-        <a class="nav-btn primary" href="https://canva.link/758idq1g205eal2" target="_blank" rel="noopener">Presentation Deck (12 Slides) ↗</a>
+        <a class="nav-btn primary" href="https://canva.link/758idq1g205eal2" target="_blank" rel="noopener">Presentation Deck (13 Slides) ↗</a>
         <a class="nav-btn" href="https://www.canva.com/design/DAHcpoJqaW4/YvQLwY8QOfLSIUJDxg1mhg/edit" target="_blank" rel="noopener">Part B Cloud DB Deck ↗</a>
         <a class="nav-btn" href="https://docs.google.com/document/d/1HHUek4kpfbIXwEUk3lrKEkNsiTtWmRwLBy_--v8EWME/edit" target="_blank" rel="noopener">Slide Analysis (Doc 06) ↗</a>
       </div>
@@ -308,9 +308,9 @@
         <div class="card-hint" id="budgetSummary"></div>
       </div>
       <div class="presets">
-        <button class="preset-btn" data-preset="email">Email Lookups Only</button>
+        <button class="preset-btn" data-preset="email">Mapping + Emails</button>
         <button class="preset-btn active" data-preset="balanced">All-Region Balanced</button>
-        <button class="preset-btn" data-preset="emea">EU/UK Mobile Lookups</button>
+        <button class="preset-btn" data-preset="emea">EU/UK Mobiles</button>
       </div>
       <div class="sliders-grid">
         <div class="slider-item">
@@ -334,7 +334,7 @@
           <input id="slBudget" type="range" min="2000" max="45000" step="500" value="40000" />
         </div>
         <div class="slider-item">
-          <div class="slider-head"><span class="slider-label">Target Contacts / Month</span><span class="val-badge" id="valContacts">2,000 / mo</span></div>
+          <div class="slider-head"><span class="slider-label">Contacts Mapped &amp; Researched / Month</span><span class="val-badge" id="valContacts">2,000 / mo</span></div>
           <input id="slContacts" type="range" min="500" max="10000" step="500" value="2000" />
         </div>
       </div>
@@ -376,33 +376,33 @@
           <thead>
             <tr>
               <th>Region</th>
-              <th>Lean Modular Stack</th>
-              <th>EU/UK Mobile Research Option</th>
+              <th>Net-New Mapping + Enrichment Stack</th>
+              <th>EU/UK Mapping + Mobile Option</th>
               <th>Compliance &amp; Coverage Note</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>North America</strong></td>
-              <td>Sales Nav + FullEnrich / Prospeo + MillionVerifier</td>
+              <td><strong>Map:</strong> Sales Nav · <strong>Enrich:</strong> FullEnrich / Prospeo + MillionVerifier</td>
               <td>ZoomInfo or Lead411 ($490/yr solo Spark)</td>
               <td>CAN-SPAM, CASL, CCPA; avoids $15k–$33.5k/yr ZoomInfo seat locks</td>
             </tr>
             <tr>
               <td><strong>EMEA (UK/EU/DACH)</strong></td>
-              <td>Sales Nav + Kaspr ($49–$79/mo annual) + MillionVerifier</td>
-              <td>Cognism (Diamond Data + 16-country DNC)</td>
+              <td><strong>Map:</strong> Sales Nav · <strong>Enrich:</strong> Kaspr ($49–$79/mo) + MillionVerifier</td>
+              <td>Cognism (B2B mapping DB + Diamond mobiles + 16-country DNC)</td>
               <td>ZoomInfo screens only 8 DNC countries; GDPR Art. 14 + TPS/CTPS critical</td>
             </tr>
             <tr>
               <td><strong>APAC (ANZ/SEA/India)</strong></td>
-              <td>Sales Nav + Waterfall (FullEnrich / Clay) + MillionVerifier</td>
+              <td><strong>Map:</strong> Sales Nav + Scrap.io · <strong>Enrich:</strong> FullEnrich / Clay + MillionVerifier</td>
               <td>Cognism (ANZ reach; test SEA/India first)</td>
               <td>Single-vendor drop-off (Apollo APAC ~8% phones); PDPA &amp; Spam Act</td>
             </tr>
             <tr>
               <td><strong>LATAM</strong></td>
-              <td>Sales Nav + Waterfall (FullEnrich / Findymail) + Scrap.io</td>
+              <td><strong>Map:</strong> Sales Nav + Scrap.io · <strong>Enrich:</strong> FullEnrich / Findymail</td>
               <td>Clay waterfall + local directories</td>
               <td>US-centric DBs thin out fast; Findymail 86% email coverage; LGPD</td>
             </tr>
@@ -416,33 +416,33 @@
               <th>Recommended Step</th>
               <th>Target Option</th>
               <th>Cost per 2,000 Contacts</th>
-              <th>When to Choose</th>
+              <th>When to Choose (Mapping + Research)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Start Here (Default)</strong></td>
-              <td><strong>Option B (Regional Hybrid)</strong></td>
+              <td><strong>Option B (Global Mapping &amp; Research)</strong></td>
               <td><strong>$305 / 2k</strong> ($0.15/ea · $3,665/yr, 90% off)</td>
-              <td>Targets NA, EMEA, APAC &amp; LATAM for 2,000 contacts/mo under $4k/yr while funding Google Cloud + Looker Studio 28× over</td>
+              <td>Maps net-new contacts (Sales Nav + Scrap.io) &amp; enriches existing ones across NA, EMEA, APAC &amp; LATAM under $4k/yr, funding Google Cloud + Looker Studio 28× over</td>
             </tr>
             <tr>
               <td><strong>Leanest Trial</strong></td>
-              <td><strong>Option A (Single Waterfall)</strong></td>
+              <td><strong>Option A (Mapping + Emails)</strong></td>
               <td><strong>$191 / 2k</strong> ($0.10/ea · $2,297/yr, 94% off)</td>
-              <td>Finding verified work emails only; 12-mo rollover &amp; zero charge on misses</td>
+              <td>Maps net-new contacts on Sales Nav + verifies work emails via 20+ vendor waterfall (zero charge misses, 12-mo rollover)</td>
             </tr>
             <tr>
-              <td><strong>Automated Scaling</strong></td>
-              <td><strong>Full Modular Engine (3 Reps)</strong></td>
+              <td><strong>Automated Org Mapping</strong></td>
+              <td><strong>Full 3-Rep Mapping &amp; Research</strong></td>
               <td><strong>$1,293 / 2k</strong> ($0.65/ea · $15,520/yr, 59% off)</td>
-              <td>Ready for Clay webhooks, hiring/funding triggers &amp; CRM automation across 3 reps</td>
+              <td>Adds Clay Growth automated account-to-contact org mapping, hiring/funding triggers &amp; Cloud SQL sync across 3 reps</td>
             </tr>
             <tr>
-              <td><strong>EU/UK Mobile Lookups</strong></td>
-              <td><strong>Option C (EU/UK Phone Lookup)</strong></td>
+              <td><strong>EU/UK Mobile &amp; DNC</strong></td>
+              <td><strong>Option C (EU/UK Mapping + Mobiles)</strong></td>
               <td><strong>~$1,723 / 2k</strong> ($0.86/ea · $20,673/yr, 45% off)</td>
-              <td>Need human-verified UK/EU mobile numbers with automated 16-country DNC screening</td>
+              <td>ZoomInfo-style B2B mapping UI + human-verified UK/EU mobiles with automated 16-country DNC screening (Cognism)</td>
             </tr>
           </tbody>
         </table>
@@ -463,53 +463,53 @@
     const STACKS = [
       {
         id: "full",
-        name: "Full 3-Rep Research Stack",
+        name: "Full 3-Rep Mapping &amp; Research",
         baseAnnual: 15520,
         includedContactsPerMo: 5000,
         extraPer1kMoAnnual: 564,
         scores: { cost: 65, region: 92, dnc: 80, maint: 63.5 },
-        stack: "Sales Nav Core ($1,080/rep) + FullEnrich 5k ($2,784 unlimited seats) + Kaspr Business ($948/rep) + Clay Growth ($5,352) + Bulk Email Verification (~$1,300)",
-        notes: "Includes up to 5,000 contact research credits/mo baseline. At 2,000 contacts/mo: $1,293/2k ($0.65/contact) with automated Clay CRM sync, hiring/funding triggers & multi-region lookup."
+        stack: "Mapping: 3× Sales Nav Core ($1,080/rep) + Clay Growth ($5,352 automated account-to-contact org mapping) | Enrich: FullEnrich 5k ($2,784) + Kaspr Business ($948/rep) + Bulk Email Verification (~$1,300)",
+        notes: "Includes up to 5,000 contact mapping & research credits/mo. At 2,000 contacts/mo: $1,293/2k ($0.65/contact) with automated Clay org-chart mapping, hiring/funding triggers & Google Cloud sync."
       },
       {
         id: "optB",
-        name: "Option B: Global Research ★",
+        name: "Option B: Global Mapping ★",
         baseAnnual: 3665,
         includedContactsPerMo: 2000,
         extraPer1kMoAnnual: 612,
         scores: { cost: 90, region: 85, dnc: 47.5, maint: 65 },
-        stack: "Sales Nav Core ($1,080) + FullEnrich 2k ($1,128) + Kaspr (EMEA mobiles) + Scrap.io (LATAM/APAC SMBs) + MillionVerifier ($89)",
-        notes: "Recommended 2,000 contacts/mo research stack: $305 per 2k contacts ($0.15/contact) across NA, EMEA, APAC & LATAM — saving ~$2,820/mo vs. ZoomInfo and funding Google Cloud + Looker Studio 28× over."
+        stack: "Mapping: Sales Nav Core ($1,080) + Scrap.io (APAC/LATAM SMB discovery) | Enrich: FullEnrich 2k ($1,128) + Kaspr (EMEA mobiles) + MillionVerifier ($89)",
+        notes: "Recommended 2,000 contacts/mo mapping & research stack: $305 per 2k contacts ($0.15/contact) across NA, EMEA, APAC & LATAM — saving ~$2,820/mo vs. ZoomInfo and funding Google Cloud + Looker Studio 28× over."
       },
       {
         id: "optA",
-        name: "Option A: Email Lookup Only",
+        name: "Option A: Mapping + Emails",
         baseAnnual: 2297,
         includedContactsPerMo: 2000,
         extraPer1kMoAnnual: 612,
         scores: { cost: 95, region: 72, dnc: 33.5, maint: 87 },
-        stack: "Sales Nav Core ($1,080/seat) + FullEnrich 2k ($1,128 unlimited seats, 20+ vendor waterfall) + MillionVerifier 50k ($89)",
-        notes: "Lowest cost for researching verified work emails at $191 per 2k contacts ($0.10/contact). Zero charge on misses and 12-month credit rollover."
+        stack: "Mapping: Sales Nav Core ($1,080/seat) | Enrich: FullEnrich 2k ($1,128 unlimited seats, 20+ vendor waterfall) + MillionVerifier 50k ($89)",
+        notes: "Lowest cost for mapping net-new contacts via Sales Nav and verifying work emails across existing records at $191 per 2k contacts ($0.10/contact). Zero charge on misses & 12-mo rollover."
       },
       {
         id: "optC",
-        name: "Option C: EU/UK Phone Lookup",
+        name: "Option C: EU/UK Mapping + Mobiles",
         baseAnnual: 20673,
         includedContactsPerMo: 2000,
         extraPer1kMoAnnual: 900,
         scores: { cost: 45, region: 88, dnc: 98, maint: 65 },
-        stack: "Cognism (Diamond Data + 16-country DNC) + Clay Launch ($2,004) + Sales Nav + MillionVerifier ($89)",
-        notes: "$1,723 per 2k contacts ($0.86/contact). Only needed when researching human-verified UK/EU mobile numbers with automated 16-country DNC checks is mandatory."
+        stack: "Mapping + Mobiles: Cognism B2B DB (Diamond Data + 16-country DNC) + Sales Nav + Clay Launch ($2,004) + MillionVerifier ($89)",
+        notes: "$1,723 per 2k contacts ($0.86/contact). Closest ZoomInfo-style built-in B2B mapping directory + human-verified UK/EU mobile numbers with automated 16-country DNC checks."
       },
       {
         id: "zi",
-        name: "ZoomInfo (Research Only)",
+        name: "ZoomInfo (Mapping &amp; Research)",
         baseAnnual: 37500,
         includedContactsPerMo: 2000,
         extraPer1kMoAnnual: 4200,
         scores: { cost: 20, region: 65, dnc: 85, maint: 75 },
-        stack: "ZoomInfo Copilot Advanced (3+ seats) + Global Data Passport (~$10k/yr international add-on) — paying for a full enterprise sales suite when only researching contacts",
-        notes: "Costs $3,125 per 2k contacts ($1.56/contact) with annual lock-in (~$35k–$40k/yr). Most enterprise suite features go unused when only researching contacts; extra credits cost $0.20–$1.50/ea."
+        stack: "Mapping + Research: ZoomInfo Copilot Advanced (3+ seats) + Global Data Passport (~$10k/yr international add-on) — bundles unused outbound suite features",
+        notes: "Costs $3,125 per 2k contacts ($1.56/contact) with annual lock-in (~$35k–$40k/yr). Strong built-in org-chart UI for net-new mapping & existing lookup, but forces paying for unused sales-suite tools, $0.20–$1.50/extra credits & APAC/LATAM gaps."
       }
     ];
 
@@ -621,7 +621,7 @@
 
       els.kpiGrid.innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-label">Cost to Find ${contacts.toLocaleString()} Contacts</div>
+          <div class="kpi-label">Map &amp; Research ${contacts.toLocaleString()} Contacts</div>
           <div class="kpi-value">$${active.monthlyPartAC.toLocaleString()}/mo</div>
           <div class="kpi-sub">$${active.perContact.toFixed(2)}/contact · $${active.partACCost.toLocaleString()}/yr</div>
         </div>
