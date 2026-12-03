@@ -353,16 +353,16 @@
         <div>
           <label class="slider-label" for="selTier" style="display:block;margin-bottom:6px;">Part B Team / Row Tier</label>
           <select id="selTier">
-            <option value="0">Free / Starter (up to 1k NocoDB rows)</option>
-            <option value="1" selected>Small Team (50k NocoDB rows)</option>
-            <option value="2">Medium Team (300k NocoDB rows)</option>
-            <option value="3">Large Team (up to 1M NocoDB rows)</option>
+            <option value="0">Free / Starter (1k NocoDB cap — too small for 500k+ DB)</option>
+            <option value="1">Small Team (50k NocoDB cap — too small for 500k+ DB)</option>
+            <option value="2">Medium Team (300k NocoDB cap — too small for 500k+ DB)</option>
+            <option value="3" selected>Large / Current Scale (500k+–1M rows — Fits 500k+ DB)</option>
           </select>
         </div>
         <div class="kpi-card" style="padding:10px 14px;background:#12151b;">
           <div class="kpi-label">Part B Annual Hosting Add-On</div>
-          <div class="kpi-value" id="partBCostVal" style="font-size:18px;margin-top:2px;">$312/yr</div>
-          <div class="kpi-sub" id="partBSubVal" style="color:var(--muted);">Est. ~$26/mo</div>
+          <div class="kpi-value" id="partBCostVal" style="font-size:18px;margin-top:2px;">$1,188/yr</div>
+          <div class="kpi-sub" id="partBSubVal" style="color:var(--muted);">Google Cloud SQL (~$99/mo · fits 500k+ rows)</div>
         </div>
       </div>
     </div>
@@ -388,12 +388,12 @@
             <tr>
               <td><strong>North America</strong></td>
               <td>Sales Nav + FullEnrich / Prospeo + MillionVerifier</td>
-              <td>ZoomInfo or Lead411 (`$490/yr` solo Spark)</td>
-              <td>CAN-SPAM, CASL, CCPA; avoids `$15k–$33.5k/yr` ZoomInfo seat locks</td>
+              <td>ZoomInfo or Lead411 ($490/yr solo Spark)</td>
+              <td>CAN-SPAM, CASL, CCPA; avoids $15k–$33.5k/yr ZoomInfo seat locks</td>
             </tr>
             <tr>
               <td><strong>EMEA (UK/EU/DACH)</strong></td>
-              <td>Sales Nav + Kaspr (`$49–$79/mo` annual) + MillionVerifier</td>
+              <td>Sales Nav + Kaspr ($49–$79/mo annual) + MillionVerifier</td>
               <td>Cognism (Diamond Data + 16-country DNC)</td>
               <td>ZoomInfo screens only 8 DNC countries; GDPR Art. 14 + TPS/CTPS critical</td>
             </tr>
@@ -594,7 +594,14 @@
       els.valBudget.textContent = `$${cap.toLocaleString()}/yr`;
       els.valContacts.textContent = `${contacts.toLocaleString()} / mo`;
       els.partBCostVal.textContent = `$${partBAnnual.toLocaleString()}/yr`;
-      els.partBSubVal.textContent = `${PART_B_LABELS[plat]} (~$${partBMonthly}/mo)`;
+      if (plat === "nocodb" && tier < 3) {
+        els.partBSubVal.textContent = "⚠️ Below 500k+ DB size — needs Large (1M) or Cloud SQL";
+        els.partBSubVal.style.color = "#fbbf24";
+      } else {
+        const capNote = plat === "nocodb" ? "1M row cap" : plat === "none" ? "no hosting added" : "no row cap";
+        els.partBSubVal.textContent = `${PART_B_LABELS[plat]} (~$${partBMonthly}/mo · ${capNote})`;
+        els.partBSubVal.style.color = "var(--muted)";
+      }
       [els.cost, els.region, els.dnc, els.maint, els.budget, els.contacts].forEach(updateRangeTrack);
 
       const ziObj = STACKS.find(s => s.id === "zi");
